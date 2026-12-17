@@ -7,6 +7,8 @@ icon = "assets/psxrecomp.ico"
 hook_definitions = ["FF7_PARTY_WITH_RUNTIME=1"]
 hook_sources = [
     "src/ff7_mods.c",
+    "src/ff7_seamless.c",
+    "src/ff7_seamless_prepare.cpp",
     "src/ff7_auto_disc.c",
     "src/ff7_battle_writer.c",
     "src/ff7_character_pikachu.c",

@@ -25,11 +25,8 @@ game_id = "SCUS-94163"
 [[feature]]
 id = "widescreen"
 name = "Widescreen"
-# Engaged and working, but unvalidated as gameplay on this title: FF7's field
-# screens are pre-rendered 2D backdrops, so a wider view there can only reveal
-# what the backdrop bitmap happens to contain.
 channel = "experimental"
-description = "Renders a wider field of view instead of stretching the 4:3 image. EXPERIMENTAL and unvalidated on this title: FF7's field screens are pre-rendered 2D backdrops, so a wider view there can only reveal what the backdrop bitmap happens to contain. Fully 3D scenes (battles, the world map) are where this is expected to hold up. FMV and the BIOS boot stay 4:3."
+description = "See more of the battlefield, world map and field scenery. At the edge of a painted background, the view shifts toward the available scenery. Narrow scenes and movies keep black borders."
 group = "Graphics"
 default_enabled = true
 

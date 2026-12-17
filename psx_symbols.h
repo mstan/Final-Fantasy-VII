@@ -22,6 +22,11 @@
 #define func_80015248 SystemMenuGetKernelText  /* alias */
 /* hook=true — listed in game.toml mod_function_entry_funcs */
 
+/* contextual: Overlay inflate wrapper and BSS clear, observed at entry and return. */
+#define PSX_FN_OverlayInflateAndClear 0x80015CA0u
+#define func_80015CA0 OverlayInflateAndClear  /* alias */
+/* hook=true — listed in game.toml mod_function_entry_funcs */
+
 /* contextual: decompression entry; fires on asset unpack [ff7-decomp 24a46a990dcc] */
 #define PSX_FN_Unzip 0x80017108u
 #define func_80017108 Unzip  /* alias */
@@ -229,10 +234,12 @@
 /* contextual: ff7-decomp 24a46a990dcc (main) */
 #define PSX_FN_SystemCdromReadChain 0x80034B44u
 #define func_80034B44 SystemCdromReadChain  /* alias */
+/* hook=true — listed in game.toml mod_function_entry_funcs */
 
 /* contextual: ff7-decomp 24a46a990dcc (main) */
 #define PSX_FN_SystemLzsDecompress 0x80034BB0u
 #define func_80034BB0 SystemLzsDecompress  /* alias */
+/* hook=true — listed in game.toml mod_function_entry_funcs */
 
 /* contextual: ff7-decomp 24a46a990dcc (main) */
 #define PSX_FN_ChangeClearSIO 0x80034CE8u
@@ -1565,6 +1572,7 @@
 /* contextual: ff7-decomp 24a46a990dcc (main) */
 #define PSX_FN_LoadImage 0x80044000u
 #define func_80044000 LoadImage  /* alias */
+/* hook=true — listed in game.toml mod_function_entry_funcs */
 
 /* contextual: ff7-decomp 24a46a990dcc (main) */
 #define PSX_FN_StoreImage 0x80044064u
@@ -2352,10 +2360,11 @@
  *       psx_mod_register_function_entry_plugin("id", addr, cb);
  *   PSX_FN_HOOK_LIST(REG)
  */
-#define PSX_FN_HOOK_COUNT 10
+#define PSX_FN_HOOK_COUNT 14
 #define PSX_FN_HOOK_LIST(X) \
     X(main, 0x80011C1Cu) \
     X(SystemMenuGetKernelText, 0x80015248u) \
+    X(OverlayInflateAndClear, 0x80015CA0u) \
     X(Unzip, 0x80017108u) \
     X(SetupGamepad, 0x8001C434u) \
     X(SnapshotPartyLevels, 0x80025040u) \
@@ -2363,4 +2372,7 @@
     X(GetPartySlotWeaponMateriaSlots, 0x800256DCu) \
     X(GetCharacterName, 0x800257CCu) \
     X(SystemMenuRemovePartyGold, 0x80025B10u) \
-    X(SystemMenuAddPartyGold, 0x80025B48u)
+    X(SystemMenuAddPartyGold, 0x80025B48u) \
+    X(SystemCdromReadChain, 0x80034B44u) \
+    X(SystemLzsDecompress, 0x80034BB0u) \
+    X(LoadImage, 0x80044000u)

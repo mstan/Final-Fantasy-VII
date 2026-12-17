@@ -83,6 +83,14 @@ status = "contextual"
 note = "gil gain; easy to trigger deliberately [ff7-decomp 24a46a990dcc]"
 
 [[func]]
+pc = 0x80015CA0
+name = "OverlayInflateAndClear"
+emit = false
+hook = true
+status = "contextual"
+note = "Overlay inflate wrapper and BSS clear, observed at entry and return."
+
+[[func]]
 pc = 0x80015248
 name = "SystemMenuGetKernelText"
 emit = false
@@ -427,6 +435,7 @@ note = "ff7-decomp 24a46a990dcc (main)"
 
 [[func]]
 pc = 0x80034B44
+hook = true
 name = "SystemCdromReadChain"
 emit = false
 status = "contextual"
@@ -434,6 +443,7 @@ note = "ff7-decomp 24a46a990dcc (main)"
 
 [[func]]
 pc = 0x80034BB0
+hook = true
 name = "SystemLzsDecompress"
 emit = false
 status = "contextual"
@@ -2765,6 +2775,7 @@ note = "ff7-decomp 24a46a990dcc (main)"
 
 [[func]]
 pc = 0x80044000
+hook = true
 name = "LoadImage"
 emit = false
 status = "contextual"
