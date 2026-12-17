@@ -1,2 +1,2 @@
-psxrecomp=97acd3b74ff2fde08389e3263c12795b9d7d3d89
+psxrecomp=a7bdf71b6dae35672227ba9f60722da9f9625b95
 recomp-ui=6b3e908b713008bcc28b50940aa6af585eab6fdf
