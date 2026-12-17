@@ -4,7 +4,37 @@ cover = "launcher_assets/img/boxart.tga"
 icon = "assets/psxrecomp.ico"
 
 [build]
-hook_sources = ["src/ff7_mods.c", "src/ff7_auto_disc.c"]
+hook_definitions = ["FF7_PARTY_WITH_RUNTIME=1"]
+hook_sources = [
+    "src/ff7_mods.c",
+    "src/ff7_auto_disc.c",
+    "src/ff7_battle_writer.c",
+    "src/ff7_character_pikachu.c",
+    "src/ff7_character_sephiroth.c",
+    "src/ff7_detmath.c",
+    "src/ff7_party.c",
+    "src/ff7_party_access.c",
+    "src/ff7_party_battle.c",
+    "src/ff7_party_field.c",
+    "src/ff7_party_field_assets.c",
+    "src/ff7_party_field_loader.c",
+    "src/ff7_party_field_state.c",
+    "src/ff7_party_game.c",
+    "src/ff7_party_game_save.c",
+    "src/ff7_party_limit.c",
+    "src/ff7_party_limit_policy.c",
+    "src/ff7_party_menu.c",
+    "src/ff7_party_motion.c",
+    "src/ff7_party_motion_runtime.c",
+    "src/ff7_party_projection.c",
+    "src/ff7_party_resident.c",
+    "src/ff7_party_results.c",
+    "src/ff7_party_rewards.c",
+    "src/ff7_pikachu_convert.c",
+    "src/ff7_pikachu_media.cpp",
+    "src/ff7_pk_util.c",
+    "src/ff7_ssb64.c",
+]
 excluded_builtin_mods = ["psx.enhancement.cd-speed", "psx.enhancement.fast-loading"]
 release_diag_rings = true
 netplay = false

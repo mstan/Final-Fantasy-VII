@@ -1,0 +1,70 @@
+format_version = 9
+id = "ff7.pikachu"
+version = "0.1.0"
+name = "Pikachu"
+author = "Final Fantasy VII Recompiled project"
+description = "Adds Pikachu as a playable party member, built from your own Super Smash Bros. 64 (USA) ROM."
+prepare = "ff7.pikachu"
+save_compatibility = "shared"
+
+[[target]]
+game_id = "SCUS-94163"
+
+# Runs on the shared expanded-party engine (src/ff7_party*.c); this package's
+# plugin publishes his profile and mounts his battle model and portrait after
+# the FFVII disc. Both are re-derived on the player's machine from their Smash
+# 64 ROM (and the selected FFVII disc) by the linked preparer
+# (src/ff7_pikachu_media.cpp + src/ff7_pikachu_convert.c). Nothing derived from
+# the Smash ROM ships; the only file the player selects is the ROM.
+[[feature]]
+id = "pikachu"
+name = "Pikachu"
+channel = "experimental"
+description = "Pikachu joins as an independent party member with his own stats, equipment, materia and progress. Battle only: field maps keep the normal leader. Select your Super Smash Bros. (USA) ROM; his model and portrait are prepared from it the first time you press Play."
+group = "Characters"
+hidden = true
+default_enabled = false
+
+[[resource]]
+feature = "pikachu"
+id = "smash-rom"
+label = "Super Smash Bros. (USA) ROM"
+format = "n64-rom"
+input_only = true
+shared_source = "ssb64.us"
+file_patterns = "*.z64;*.v64;*.n64"
+file_description = "Super Smash Bros. (USA) N64 ROM"
+required = true
+size = 16777216
+sha256 = "15592e79d3c5295cef4371d4992f0bd25bec2102fc29644c93e682f7ea99ef3d"
+
+# Prepared from the ROM: FFVII PSX battle model (Mode-2 sectors) ...
+[[resource]]
+feature = "pikachu"
+id = "battle-model"
+label = "Prepared Pikachu battle model"
+format = "file"
+hidden = true
+required = true
+size = 42048
+sha256 = "354cb0132952d5d1f685afe4938af36ad4bed769ca2e8472953d8d923d814679"
+
+# ... and the menu portrait, a native-layout 8bpp TIM (Mode-2 sectors).
+[[resource]]
+feature = "pikachu"
+id = "portrait"
+label = "Prepared Pikachu portrait"
+format = "file"
+hidden = true
+required = true
+size = 4672
+sha256 = "069af72aa1baee78ed7116a9b12f223bef030b04bd021b6ea8c42ac2c684e587"
+
+[[plugin]]
+feature = "pikachu"
+id = "ff7.character.pikachu"
+
+[[requirement]]
+feature = "pikachu"
+package = "ff7.expanded-party"
+requires_feature = "party-engine"

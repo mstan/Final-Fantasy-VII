@@ -82,6 +82,30 @@ hook = true
 status = "contextual"
 note = "gil gain; easy to trigger deliberately [ff7-decomp 24a46a990dcc]"
 
+[[func]]
+pc = 0x80015248
+name = "SystemMenuGetKernelText"
+emit = false
+hook = true
+status = "confirmed"
+note = "Guarded menu text lookup for party limit entries."
+
+[[func]]
+pc = 0x80025668
+hook = true
+name = "GetPartySlotArmorMateriaSlots"
+emit = false
+status = "contextual"
+note = "ff7-decomp 24a46a990dcc (main)"
+
+[[func]]
+pc = 0x800256DC
+hook = true
+name = "GetPartySlotWeaponMateriaSlots"
+emit = false
+status = "contextual"
+note = "ff7-decomp 24a46a990dcc (main)"
+
 # >>> BEGIN IMPORTED (ff7-decomp) — regenerated, do not hand-edit
 
 # Imported main-executable symbols (always resident).
@@ -117,20 +141,6 @@ note = "ff7-decomp 24a46a990dcc (main)"
 [[func]]
 pc = 0x8001F1BC
 name = "SystemMenuDrawDialog"
-emit = false
-status = "contextual"
-note = "ff7-decomp 24a46a990dcc (main)"
-
-[[func]]
-pc = 0x80025668
-name = "GetPartySlotArmorMateriaSlots"
-emit = false
-status = "contextual"
-note = "ff7-decomp 24a46a990dcc (main)"
-
-[[func]]
-pc = 0x800256DC
-name = "GetPartySlotWeaponMateriaSlots"
 emit = false
 status = "contextual"
 note = "ff7-decomp 24a46a990dcc (main)"

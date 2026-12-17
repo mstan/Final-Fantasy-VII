@@ -1,0 +1,52 @@
+format_version = 6
+id = "ff7.expanded-party"
+version = "0.1.0"
+name = "Final Fantasy VII Expanded Party Research"
+author = "Final Fantasy VII Recompiled project"
+description = "Shared engine for added party members, plus its developer instruments. Characters are separate packages (ff7.sephiroth, ff7.pikachu) that require the engine."
+save_compatibility = "shared"
+
+[[target]]
+game_id = "SCUS-94163"
+
+# The shared adapters (PHS, menus, battle, saves, field, limits). Never chosen
+# directly: each character feature requires it, and each character's own
+# plugin publishes that character's profile for the session.
+[[feature]]
+id = "party-engine"
+name = "Added party members (engine)"
+channel = "experimental"
+description = "Shared support for added party members. Enabled automatically by a character mod."
+group = "Characters"
+hidden = true
+default_enabled = false
+
+[[plugin]]
+feature = "party-engine"
+id = "ff7.party-gameplay"
+
+[[feature]]
+id = "party-audit"
+name = "Character storage audit (developer)"
+channel = "developer"
+description = "Read-only logging of character-name lookups and native record aliases, capped at 24 observations. Verifies executable bytes before reading. Does not unlock characters or change saves."
+group = "Developer"
+hidden = true
+default_enabled = false
+
+[[plugin]]
+feature = "party-audit"
+id = "ff7.party-audit"
+
+[[feature]]
+id = "party-access"
+name = "Independent record queries (developer)"
+channel = "developer"
+description = "Guarded developer ABI for 16-bit extra-character name and equipment materia-slot queries using separate enhancement memory. Requires explicit host roster publication. Ordinary native calls and flashback ID10 remain stock; PHS/menu/battle caller conversion is not implemented."
+group = "Developer"
+hidden = true
+default_enabled = false
+
+[[plugin]]
+feature = "party-access"
+id = "ff7.party-access"

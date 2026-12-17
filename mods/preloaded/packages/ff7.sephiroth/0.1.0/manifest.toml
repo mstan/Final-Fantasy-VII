@@ -1,0 +1,30 @@
+format_version = 7
+id = "ff7.sephiroth"
+version = "0.1.0"
+name = "Sephiroth"
+author = "Final Fantasy VII Recompiled project"
+description = "Adds Sephiroth as a playable party member with his own stats, equipment, materia and progress."
+save_compatibility = "shared"
+
+[[target]]
+game_id = "SCUS-94163"
+
+# Runs on the shared expanded-party engine (src/ff7_party*.c), which the
+# requirement below activates; this package's plugin publishes his profile.
+[[feature]]
+id = "sephiroth"
+name = "Sephiroth"
+channel = "experimental"
+description = "Sephiroth joins as an independent party member: PHS, equipment, materia, menus, battle and EXP/AP work like the original cast. Vincent stays unchanged. Field animations, limits and some story scenes are still in progress. Requires a fresh launch; keep a backup of your memory card."
+group = "Characters"
+hidden = true
+default_enabled = false
+
+[[plugin]]
+feature = "sephiroth"
+id = "ff7.character.sephiroth"
+
+[[requirement]]
+feature = "sephiroth"
+package = "ff7.expanded-party"
+requires_feature = "party-engine"

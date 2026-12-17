@@ -17,6 +17,11 @@
 #define func_80011C1C main  /* alias */
 /* hook=true — listed in game.toml mod_function_entry_funcs */
 
+/* confirmed: Guarded menu text lookup for party limit entries. */
+#define PSX_FN_SystemMenuGetKernelText 0x80015248u
+#define func_80015248 SystemMenuGetKernelText  /* alias */
+/* hook=true — listed in game.toml mod_function_entry_funcs */
+
 /* contextual: decompression entry; fires on asset unpack [ff7-decomp 24a46a990dcc] */
 #define PSX_FN_Unzip 0x80017108u
 #define func_80017108 Unzip  /* alias */
@@ -39,10 +44,12 @@
 /* contextual: ff7-decomp 24a46a990dcc (main) */
 #define PSX_FN_GetPartySlotArmorMateriaSlots 0x80025668u
 #define func_80025668 GetPartySlotArmorMateriaSlots  /* alias */
+/* hook=true — listed in game.toml mod_function_entry_funcs */
 
 /* contextual: ff7-decomp 24a46a990dcc (main) */
 #define PSX_FN_GetPartySlotWeaponMateriaSlots 0x800256DCu
 #define func_800256DC GetPartySlotWeaponMateriaSlots  /* alias */
+/* hook=true — listed in game.toml mod_function_entry_funcs */
 
 /* contextual: character name lookup; fires from menus [ff7-decomp 24a46a990dcc] */
 #define PSX_FN_GetCharacterName 0x800257CCu
@@ -2345,12 +2352,15 @@
  *       psx_mod_register_function_entry_plugin("id", addr, cb);
  *   PSX_FN_HOOK_LIST(REG)
  */
-#define PSX_FN_HOOK_COUNT 7
+#define PSX_FN_HOOK_COUNT 10
 #define PSX_FN_HOOK_LIST(X) \
     X(main, 0x80011C1Cu) \
+    X(SystemMenuGetKernelText, 0x80015248u) \
     X(Unzip, 0x80017108u) \
     X(SetupGamepad, 0x8001C434u) \
     X(SnapshotPartyLevels, 0x80025040u) \
+    X(GetPartySlotArmorMateriaSlots, 0x80025668u) \
+    X(GetPartySlotWeaponMateriaSlots, 0x800256DCu) \
     X(GetCharacterName, 0x800257CCu) \
     X(SystemMenuRemovePartyGold, 0x80025B10u) \
     X(SystemMenuAddPartyGold, 0x80025B48u)
