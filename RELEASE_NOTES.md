@@ -1,3 +1,12 @@
+# 0.1.12
+
+- Widescreen now shows more of the painted scenery on field maps and keeps battle floors visible during the opening camera turn. Narrow maps keep their original proportions.
+- Try **Mods > Quality of Life > Seamless Loading** to shorten area changes and battle loads. This experimental option starts off. Movies, music and battle entrances keep their original speed.
+- Accelerated BIOS startup no longer fills the playback queue with sound from the boot sequence. Playtest Diagnostics now records audio queue and controller timing to help investigate late cues and button response.
+- Selecting a disc outside the game folder keeps that image available to the loader. Matching discs beside it can be used for automatic disc changes.
+
+Open **Final_Fantasy_7.exe** and select your original US disc image. Keep your existing memory cards and settings when updating. Input recording defaults on for new profiles. You can change it under **Mods > Playtest Diagnostics**.
+
 # 0.1.11
 
 Add the optional Playtest Diagnostics mod, using the shared PSXRecomp gameplay
