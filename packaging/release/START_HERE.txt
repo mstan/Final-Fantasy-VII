@@ -5,9 +5,8 @@ The supported set has disc serials SCUS-94163, SCUS-94164 and SCUS-94165.
 You may place the three CUE/BIN pairs under disc/ using the names in DISC.md.
 Game images are not included. OpenBIOS is bundled.
 
-Internal Resolution is enabled at 4x by default. Mods offers Native (1x)
-through 32x and remembers your selection. GPU and memory limits may reduce
-the effective scale. Disabling this mod uses native resolution.
+Internal resolution defaults to 4x. Change the scale in Settings.
+Hardware and memory limits may reduce the effective scale.
 
 Automatic Disc Switching is enabled by default; configure all three images
 to use it. You can also select a disc manually. Native memory cards live
@@ -20,8 +19,8 @@ RECORDING A BUG REPORT
 
 In the launcher, open Mods > Playtest Diagnostics. Enable Input Recording
 and optionally Input Display, then launch the game and reproduce the bug.
-The display shows REC while recording. Both options default off in public
-releases. Turn Input Recording off again when you finish collecting reports.
+The display shows REC while recording. Recording defaults on. The display defaults off.
+Saved choices take precedence. Turn Input Recording off again when you finish collecting reports.
 
 Press L3 + R3 together to mark an incident and request a screenshot, or note
 the approximate time of the problem. Quit normally to finish the files.

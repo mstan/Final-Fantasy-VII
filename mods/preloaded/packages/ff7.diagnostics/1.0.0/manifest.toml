@@ -15,7 +15,7 @@ name = "Input Recording"
 channel = "stable"
 group = "Diagnostics"
 description = "Record a diagnostic session under saves/diagnostics. Quit normally after reproducing a problem, then zip the entire session folder. Includes starting memory cards; no MP4 or audio file is recorded."
-default_enabled = false
+default_enabled = true
 
 [[feature]]
 id = "osd"

@@ -435,7 +435,7 @@ def generated_entries() -> set[int]:
     """Function entry addresses OUR recompiler independently proved from the
     image. Nothing here comes from the decomp."""
     out: set[int] = set()
-    gen = ROOT / "generated"
+    gen = ROOT / "build" / "generated" / "game"
     if not gen.is_dir():
         return out
     for f in sorted(gen.glob("*.c")):
@@ -455,7 +455,7 @@ def verify(main_syms: dict[int, str]) -> int:
     """
     entries = generated_entries()
     if not entries:
-        print("generated/ is absent or empty — nothing to corroborate against.",
+        print("build/generated/game/ is absent or empty — nothing to corroborate against.",
               file=sys.stderr)
         print("Generate the game C first; this check is not a licence gate.",
               file=sys.stderr)

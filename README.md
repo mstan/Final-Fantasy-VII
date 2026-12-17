@@ -1,25 +1,14 @@
 # Final Fantasy 7
 
-## Optimization rollout (0.1.8)
+## Playing
 
-Internal Resolution is enabled at 4x by default, with saved Native (1x)
-through 32x choices in Mods and the renderer's hardware/memory guards.
-The shared engine optimizations are enabled by default. Native cards and
-existing digital input remain; Automatic Disc Switching from PR #7 stays
-on by default when all three images are configured. See [DISC.md](DISC.md).
+Internal resolution starts at 4x. Choose a different scale in Settings.
+Hardware and memory limits may reduce the effective scale. Automatic Disc
+Switching is on by default when all three images are configured. See
+[DISC.md](DISC.md).
 
-Build an owned-disc production package with the maintained recipe:
-
-```bash
-python3 psxrecomp/tools/package_title_release.py package --root . --channel public --platform windows
-```
-
-`tools/release.ps1` and `tools/release.sh` wrap that command. It regenerates
-from the original boot program and uses fresh selective runtime PGO.
-The older positional `scripts/package_release.sh` remains available for
-its existing prebuilt CI callers. The new Windows package is published on
-[the owner's public fork](https://github.com/mstan/Final-Fantasy-VII/releases)
-while the upstream integration PR is pending.
+Players can download the [Windows release](https://github.com/mstan/Final-Fantasy-VII/releases)
+and select their original USA disc images in the launcher.
 
 <!-- retcomm-readme-metrics -->
 [![GitHub downloads (all assets, all releases)](https://img.shields.io/github/downloads/TechnicallyComputers/Final-Fantasy-VII/total)](https://github.com/TechnicallyComputers/Final-Fantasy-VII/releases)
@@ -48,31 +37,6 @@ The Western release of Final Fantasy VII (released as Final Fantasy VII Internat
 
 Scaffolded with the New Project Layout. See
 `psxrecomp/docs/GAME_PROJECT_SETUP.md` for the full flow.
-
-<!-- retcomm-readme-launcher -->
-## Retro Launcher
-
-You can run this title **standalone** (release zip + the built-in recomp-ui
-Generate & Build flow), or manage installs, updates, ROM/BIOS wiring, and queued
-builds more intuitively with
-**[Retro Launcher](https://github.com/RetroPortingToolKit/Retro-Launcher)** —
-the Retro Compilation Manager hub for self-compiling recomps.
-
-[Downloads](https://github.com/RetroPortingToolKit/Retro-Launcher/releases) ·
-[Full README & features](https://github.com/RetroPortingToolKit/Retro-Launcher#readme)
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/RetroPortingToolKit/Retro-Launcher/main/docs/screenshots/hub-and-game-launcher.png" alt="Retro hub with a background build, next to a title’s recomp-ui launcher" width="720">
-</p>
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/RetroPortingToolKit/Retro-Launcher/main/docs/screenshots/queue-and-background-build.png" alt="Background cmake build with titles queued" width="720">
-</p>
-
-Retro checks for updates, rebuilds with existing build data when possible,
-shares the portable toolchain used by per-title launchers, and automates
-BIOS/ROM/save plumbing so you are not stuck repeating each game’s wizard by hand.
-<!-- /retcomm-readme-launcher -->
 
 ## Symbols and source-level modding
 
@@ -108,15 +72,15 @@ In **Mods > Playtest Diagnostics**, enable **Input Recording** to capture a bug
 for offline gameplay replay, and optionally enable **Input Display**. Quit
 normally, then zip the complete session under `saves/diagnostics/`; the latest
 path is also listed in `diagnostics-location.txt` beside the executable.
-Both controls default off in public releases. Recording saves inputs and
-starting saves/settings, rather than an MP4 or audio file. See
+Recording defaults on and the display defaults off. Saved choices take precedence.
+Sessions contain inputs and starting saves/settings. No audio or video is recorded. See
 [collection, storage, sharing and replay instructions](docs/DIAGNOSTICS.md).
 
 ## Legal
 
 You must own the original game. Disc images under `disc/` are gitignored and
-must never be committed. Retail BIOS dumps are not redistributed; OpenBIOS is
-used for Generate unless you supply your own SCPH locally.
+must never be committed. The default is the bundled OpenBIOS. The optional retail backend requires
+your own matching BIOS image.
 
 Default app icon: `assets/psxrecomp.ico` (and `.png` / `.svg`) — Retro-themed controller mark from `psxrecomp/assets/`. Windows builds embed it via `APP_ICON`.
 
@@ -124,18 +88,17 @@ Optional box art under `launcher_assets/img/` may come from
 [libretro-thumbnails](https://github.com/libretro-thumbnails/libretro-thumbnails)
 (`Named_Boxarts`); see `BOXART_SOURCE.txt` when present.
 
-## Quick start (dev)
+## Building from source
+
+Use Python 3.11 or newer and the shared PSX developer toolchain. Supply the
+original disc image and the developer BIOS input for the compiled retail
+backend. Generated sources stay under build/generated/game.
 
 ```bash
 git submodule update --init --recursive
-./psxrecomp/tools/ci/build_emitters.sh
-python3 psxrecomp/psxrecomp_cli.py generate \
-  --config game.toml --project-root . --disc disc/<your>.cue
-cmake -S . -B build-release -G Ninja -DCMAKE_BUILD_TYPE=Release
-cmake --build build-release --target psx-runtime
+python3 psxrecomp/tools/title.py build --project-root . --mode release --disc "disc/Final Fantasy VII (USA) (Disc 1).cue" --bios /path/to/SCPH1001.bin
+python3 psxrecomp/tools/package_title_release.py package --root . --channel public --platform windows --bios /path/to/SCPH1001.bin
 ```
-
-Zip prefix for CI artifacts: `finalfantasy7`.
 
 ## Symbols
 
@@ -144,10 +107,8 @@ Progressive map: `symbols.toml` → `python3 tools/sync_symbols.py` →
 
 ## Framework pins
 
-Submodule gitlinks (`psxrecomp`, optional `recomp-ui`, nested `recomp-net`)
-are authoritative. `framework_pins.txt` is an optional scaffold snapshot;
-release CI logs SHAs with `record_pins.sh` but builds whatever the gitlinks
-resolve to. Bump submodules deliberately — do not float on `main`/`master`
+Git records the revisions for `psxrecomp`, `recomp-ui` and their dependencies.
+Keep `framework_pins.txt` in sync with the submodule commits. Bump submodules deliberately — do not float on `main`/`master`
 in release CI.
 
 <!-- retcomm-readme-raid -->

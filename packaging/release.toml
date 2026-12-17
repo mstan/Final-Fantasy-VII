@@ -10,23 +10,16 @@ launcher_boxart = "launcher_assets/img/boxart.tga"
 
 [build]
 regenerate = true
+preserve_diagnostic_rings = true
 cmake_args = [
-    "-DPSX_SETUP_WIZARD=OFF",
-    "-DPSXRECOMP_FORCE_SETUP_HOST=OFF",
     "-DPSXRECOMP_REQUIRE_GAME_C=ON",
     "-DPSX_SDL_BACKEND=SDL3",
     "-DPSX_ENABLE_VULKAN=ON",
-    "-DBUILD_TESTING=ON",
     "-DPSX_NETPLAY=OFF",
 ]
 
 [aot]
-# No separate audited static-overlay inventory is declared by this title.
-# Preserve the bundled toolchain for runtime-discovered executable ranges.
 mode = "none"
-
-[overlay_toolchain]
-ship = true
 
 [diagnostics]
 game_id = "SCUS-94163"

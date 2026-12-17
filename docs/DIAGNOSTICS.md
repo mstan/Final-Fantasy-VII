@@ -10,7 +10,7 @@ replaying the game regenerates its picture and audio.
 1. Open `Final_Fantasy_7.exe`, choose **Mods > Playtest Diagnostics**, and enable
    **Input Recording**. Enable **Input Display** as well if you want to see
    accepted buttons, frame numbers and `REC` status. Display alone does not
-   record anything. Both options default off in public releases.
+   record anything. Recording defaults on and the display defaults off. Saved choices take precedence.
 2. Launch the game and reproduce the problem. Starting from a fresh launch and
    an ordinary in-game save gives the simplest recording. If available, press
    **L3 + R3 together** when the problem occurs: this marks an incident and

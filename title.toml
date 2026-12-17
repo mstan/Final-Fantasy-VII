@@ -1,0 +1,10 @@
+[title]
+diagnostics_id = "ff7.diagnostics"
+cover = "launcher_assets/img/boxart.tga"
+icon = "assets/psxrecomp.ico"
+
+[build]
+hook_sources = ["src/ff7_mods.c", "src/ff7_auto_disc.c"]
+excluded_builtin_mods = ["psx.enhancement.cd-speed", "psx.enhancement.fast-loading"]
+release_diag_rings = true
+netplay = false

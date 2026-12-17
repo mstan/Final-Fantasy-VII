@@ -46,12 +46,12 @@ known_crc32 = [
 
 [recompiler]
 seeds = "seeds/ghidra_funcs.txt"
-out_dir = "generated"
+out_dir = "build/generated/game"
 strict = true
 
 # Trusted game-mod entry hooks. The recompiler emits a psx_mod_function_entry()
 # call at the top of each of these functions; src/ff7_mods.c registers callbacks
-# against them. CHANGING THIS LIST REQUIRES A REGEN of generated/ — the call
+# against them. CHANGING THIS LIST REQUIRES A REGEN of build/generated/game/ — the call
 # sites are baked into the emitted C.
 #
 # This list is DERIVED, not hand-maintained: it is every symbols.toml entry with
@@ -71,8 +71,7 @@ mod_function_entry_funcs = [
 ]
 
 [runtime]
-# Enable the overlay loader: the shipped static shard / bundled overlay
-# toolchain turn streamed overlays native instead of running them interpreted.
+# Keep runtime overlay loading available for streamed code.
 overlay_cache = true
 window_title = "Final Fantasy 7 Recompiled"
 memcard_dir = "saves"

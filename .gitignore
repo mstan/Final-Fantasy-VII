@@ -7,7 +7,7 @@
 /out/
 /.happypath/
 
-# generated/ is COMMITTED: releases ship the compiled game built from it.
+/generated/
 
 # Release packaging
 /release-stage/
