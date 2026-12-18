@@ -59,7 +59,7 @@ SpeedrunBadge speedrun_title_badge(void) {
     uint32_t metrics = psx_mod_read_word(0x800707C0u);
     if (!vram || metrics < 0x80000000u || metrics > 0x801fff00u) return (SpeedrunBadge){0};
     memset(lettering, 0, sizeof lettering);
-    if (!menu_line("psxrecomp", 0, metrics, vram) ||
-        !menu_line("v" PSX_RUN_VERSION, 12, metrics, vram)) return (SpeedrunBadge){0};
+    if (!menu_line("v" PSX_RUN_VERSION, 0, metrics, vram) ||
+        !menu_line("psxrecomp", 12, metrics, vram)) return (SpeedrunBadge){0};
     return (SpeedrunBadge){lettering, BADGE_W, BADGE_H};
 }

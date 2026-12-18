@@ -7,7 +7,8 @@ Choose your original US game discs. For a full game, configure all three
 in order and start on Disc 1. Automatic disc switching is enabled.
 Use the keyboard or a gamepad for Player 1. Choose Play.
 
-The title screen shows psxrecomp v@VERSION@-speedrun. Play at normal speed in
+The New Game / Continue screen shows v@VERSION@-speedrun above psxrecomp
+in the upper right. Play at normal speed in
 4:3. Mods offers Internal Resolution and Interpolated FPS. Both default off.
 The latter blends frames on OpenGL, which can soften motion and delay the
 picture by one refresh. It does not change game or input timing.
