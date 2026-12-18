@@ -7,6 +7,12 @@ Hardware and memory limits may reduce the effective scale. Automatic Disc
 Switching is on by default when all three images are configured. See
 [DISC.md](DISC.md).
 
+**Instant Memory Cards** is on by default under **Mods > Quality of Life**.
+It speeds up card checks, loading and saving while keeping the usual files and
+overwrite prompts. Turn it off for original card timing. Cards with multi-block
+files use the original card handling. **Seamless Loading** controls area and
+battle transitions separately.
+
 Players can download the [Windows release](https://github.com/mstan/Final-Fantasy-VII/releases)
 and select their original USA disc images in the launcher.
 

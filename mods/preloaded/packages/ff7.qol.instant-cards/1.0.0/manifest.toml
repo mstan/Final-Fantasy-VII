@@ -1,0 +1,22 @@
+format_version = 6
+id = "ff7.qol.instant-cards"
+version = "1.0.0"
+name = "Instant Memory Cards"
+author = "Final Fantasy VII Recompiled project"
+description = "Speed up card checks, loading and saving while keeping normal save files and overwrite prompts."
+save_compatibility = "shared"
+
+[[target]]
+game_id = "SCUS-94163"
+
+[[feature]]
+id = "instant-cards"
+name = "Instant Memory Cards"
+channel = "experimental"
+group = "Quality of Life"
+description = "Check cards, load and save faster. Turn off for original memory card timing."
+default_enabled = true
+
+[[plugin]]
+feature = "instant-cards"
+id = "ff7.instant-cards"

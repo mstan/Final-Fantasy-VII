@@ -74,6 +74,11 @@ mod_function_entry_funcs = [
     "0x80025B48",  # SystemMenuAddPartyGold
     "0x80034B44",  # SystemCdromReadChain
     "0x80034BB0",  # SystemLzsDecompress
+    "0x80042B20",  # SAVEMENU file operations
+    "0x80042B30",
+    "0x80042B40",
+    "0x80042B50",
+    "0x80042B90",
     "0x80044000",  # LoadImage
 ]
 
@@ -695,6 +700,7 @@ mod_instruction_sites = [
     "0x801D1084",
     "0x801D1104",
     "0x801D111C",
+    "0x801D1194",
     "0x801D11B0",
     "0x801D11C0",
     "0x801D1214",
@@ -705,6 +711,7 @@ mod_instruction_sites = [
     "0x801D1364",
     "0x801D1460",
     "0x801D1470",
+    "0x801D1480",
     "0x801D14C0",
     "0x801D14D0",
     "0x801D1520",
@@ -713,6 +720,7 @@ mod_instruction_sites = [
     "0x801D15C4",
     "0x801D1684",
     "0x801D16F0",
+    "0x801D16FC",
     "0x801D17E0",
     "0x801D184C",
     "0x801D18DC",
@@ -771,6 +779,9 @@ mod_instruction_sites = [
     "0x801D4508",
     "0x801D4544",
     "0x801D45A8",
+    "0x801D4638",
+    "0x801D4788",
+    "0x801D48B4",
     "0x801D49B0",
     "0x801D4E20",
     "0x801D4E64",
