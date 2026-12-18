@@ -1,3 +1,13 @@
+# 0.1.14
+
+**Instant Memory Cards** is on by default. Find it under **Mods > Quality of Life** and turn it off for original card timing.
+
+- Browse a full card, load a file and save with shorter waits.
+- Keep using both memory card slots and the usual overwrite prompt. Saves made with the mod on still load with it off.
+- Cards containing multi-block files use the original card handling. Area and battle transitions still have their own **Seamless Loading** setting.
+
+Extract the ZIP, open **Final_Fantasy_7.exe** and select your original US disc image. Keep your existing memory cards and settings when updating.
+
 # 0.1.13
 
 - With Widescreen off, **Mods > Graphics > 4:3 Active Picture** fits the middle 224 lines to the 4:3 frame. Turn it off to see all 240 lines. Widescreen still defaults to Fit to screen.
