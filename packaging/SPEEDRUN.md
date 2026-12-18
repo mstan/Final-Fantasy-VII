@@ -14,7 +14,7 @@ picture by one refresh. It does not change game or input timing.
 The game uses normal dialogue, loading and memory card timing.
 Save and load through the game's own menus.
 Fast-forward, rewind, save states, manual disc changes and external mods
-are unavailable. The optional Input Display affects only what you see.
+are unavailable. Recording is always on.
 
 ## Keep the recording
 
@@ -36,7 +36,8 @@ names and local settings. Share only with people you trust.
 1. Use the exact speedrun executable that made the file. Configure the same
    discs, starting on the recorded disc. A reviewer supplies their own discs.
 2. In the launcher, open Player 1's input source list, choose Replay file
-   and select the .psxrpl file. Choose Play. To cancel before playing, reopen
+   and select the .psxrpl file. Tick Show inputs to see Player 1 buttons and
+   frame numbers during playback. Choose Play. To cancel before playing, reopen
    the list and choose Return to live input.
 3. Playback controls Player 1 automatically and uses temporary cards. Live
    controller input cannot take over. The screen identifies playback.
