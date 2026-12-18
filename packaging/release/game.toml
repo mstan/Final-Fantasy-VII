@@ -69,6 +69,7 @@ mod_instruction_sites = [
     "0x80011A9C",
     "0x80011AB8",
     "0x80011DBC",
+    "0x80013D2C",
     "0x80015700",
     "0x80015B34",
     "0x80015D0C",
@@ -597,6 +598,7 @@ mod_instruction_sites = [
     "0x800D34F0",
     "0x800D34FC",
     "0x800D350C",
+    "0x800D5E5C",
     "0x800D8308",
     "0x800D83A8",
     "0x800DD638",
@@ -831,6 +833,9 @@ mod_instruction_sites = [
 overlay_cache = true
 window_title = "Final Fantasy 7 Recompiled"
 memcard_dir = "saves"
+
+[audio]
+buffer_ms = 70
 
 [video]
 renderer = "opengl"

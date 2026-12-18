@@ -320,7 +320,25 @@ static void ff7_hook_trace_entry(struct CPUState* cpu, uint32_t address) {
     fflush(stdout);
 }
 
+static void active_picture(void) {
+    if (!psx_mod_feature_active(FF7_MOD_PACKAGE, FF7_MOD_WIDESCREEN_FEATURE))
+        (void)psx_mod_set_43_vertical_trim(8);
+}
+
+/* FIELD.BIN's fast page path supplies this pair to the common message
+ * and question walker. Leave control codes and window state to the game. */
+static void instant_text(struct CPUState *cpu, uint32_t address) {
+    (void)address;
+    if (!field_overlay() || psx_mod_read_word(0x800D5D4Cu) != 0x34050100u ||
+        psx_mod_read_word(0x800D5D54u) != 0x34150001u) return;
+    cpu->gpr[5] = 256;
+    cpu->gpr[21] = 1;
+}
+
 PSX_MOD_CONSTRUCTOR(register_ff7_mods) {
+    (void)psx_mod_register_activation_plugin("ff7.active-picture", active_picture);
+    (void)psx_mod_register_instruction_plugin("ff7.instant-text", 0x800D5E5Cu,
+                                              0x97AB0010u, instant_text);
     (void)psx_mod_register_activation_plugin("ff7.widescreen",
                                              ff7_enable_widescreen);
     (void)psx_mod_register_instruction_plugin("ff7.widescreen", 0x800A3020u,

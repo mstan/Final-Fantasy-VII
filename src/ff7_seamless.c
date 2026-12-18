@@ -269,7 +269,40 @@ static void reset_session(void) {
     reset_counts();
 }
 
+static int quick_finish;
+
+/* Sample the original battle spiral in 16 draws. Advance the skipped
+ * transforms without extra GPU submissions. The game still runs the last
+ * step, switches draw buffers and releases its own completion flag. */
+static void battle_swirl(CPUState *cpu, uint32_t address) {
+    (void)address;
+    const uint32_t tick = cpu->gpr[3];
+    if (!quick_finish || tick >= 79 || psx_mod_read_half(0x8009C560u) != 2 ||
+        word(0x8019DA9Cu) != tick || word(0x80013D30u) != 0x2863002Fu ||
+        word(0x80013DDCu) != 0x2842004Fu) return;
+    uint32_t next = tick + (tick % 10 == 0 ? 4 : 6);
+    if (next > 79) next = 79;
+    uint32_t velocity = word(0x8019DA98u);
+    uint32_t scale = 0;
+    for (uint32_t i = tick + 1; i < next; ++i) {
+        scale += velocity >> 4;
+        velocity += 10;
+    }
+    psx_mod_write_half(0x8019DA10u, (uint16_t)(psx_mod_read_half(0x8019DA10u)
+                                              - 3 * (next - tick - 1)));
+    psx_mod_write_word(0x8019DA14u, word(0x8019DA14u) + scale);
+    psx_mod_write_word(0x8019DA18u, word(0x8019DA18u) + scale);
+    psx_mod_write_word(0x8019DA98u, velocity);
+    /* The native fade subtracts one before drawing. */
+    if (next >= 48) psx_mod_write_word(0x8019DAA4u, 1 + (79 - next) * 4);
+    cpu->gpr[3] = next - 1;
+}
+
 static void activate_loader(void) {
+    char mode[24];
+    quick_finish = psx_mod_option_value("ff7.qol.seamless-loading", "seamless",
+                                         "swirl", mode, sizeof(mode)) &&
+                   strcmp(mode, "quick") == 0;
     serving = 1;
     ff7_seamless_prepare();
 }
@@ -447,6 +480,8 @@ static int serve_pump(CPUState *cpu, uint32_t address) {
 }
 
 PSX_MOD_CONSTRUCTOR(register_ff7_seamless) {
+    (void)psx_mod_register_instruction_plugin(SEAMLESS, 0x80013D2Cu,
+                                              0x24620001u, battle_swirl);
     (void)psx_mod_register_session_reset_plugin(SEAMLESS, reset_session);
     (void)psx_mod_register_activation_plugin(SEAMLESS, activate_loader);
     (void)psx_mod_register_savestate_plugin(SEAMLESS, reset_counts);

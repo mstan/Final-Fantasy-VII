@@ -1,0 +1,22 @@
+format_version = 6
+id = "ff7.qol.instant-text"
+version = "1.0.0"
+name = "Instant Text"
+author = "Final Fantasy VII Recompiled project"
+description = "Reveal one field dialogue page at a time."
+save_compatibility = "shared"
+
+[[target]]
+game_id = "SCUS-94163"
+
+[[feature]]
+id = "instant-text"
+name = "Instant Text"
+channel = "experimental"
+description = "Show the whole page when a dialogue box opens. Advance pages and answer questions yourself."
+group = "Quality of Life"
+default_enabled = false
+
+[[plugin]]
+feature = "instant-text"
+id = "ff7.instant-text"

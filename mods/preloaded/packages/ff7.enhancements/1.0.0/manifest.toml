@@ -23,6 +23,18 @@ save_compatibility = "shared"
 game_id = "SCUS-94163"
 
 [[feature]]
+id = "active-picture"
+name = "4:3 Active Picture"
+channel = "experimental"
+description = "With Widescreen off, fill the 4:3 frame with the middle 224 lines. Turn off to show all 240 lines including the borders. Movies keep their original framing."
+group = "Graphics"
+default_enabled = true
+
+[[plugin]]
+feature = "active-picture"
+id = "ff7.active-picture"
+
+[[feature]]
 id = "widescreen"
 name = "Widescreen"
 channel = "experimental"
