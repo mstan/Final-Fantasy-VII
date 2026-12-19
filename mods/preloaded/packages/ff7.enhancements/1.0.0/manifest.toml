@@ -24,9 +24,9 @@ game_id = "SCUS-94163"
 
 [[feature]]
 id = "active-picture"
-name = "4:3 Active Picture"
+name = "Active Picture"
 channel = "experimental"
-description = "With Widescreen off, fill the 4:3 frame with the middle 224 lines. Turn off to show all 240 lines including the borders. Movies keep their original framing."
+description = "Fill the selected base aspect ratio with the middle 224 lines in both standard and widescreen views. Turn off to show all 240 lines including the borders. Movies keep their original framing."
 group = "Graphics"
 default_enabled = true
 
@@ -38,15 +38,15 @@ id = "ff7.active-picture"
 id = "widescreen"
 name = "Widescreen"
 channel = "experimental"
-description = "See more of the battlefield, world map and field scenery. At the edge of a painted background, the view shifts toward the available scenery. Narrow scenes and movies keep black borders."
+description = "See more of the battlefield, world map and field scenery. At the edge of a painted background, the view shifts toward the available scenery. Choose how to fill the sides of narrow fields. Movies keep their original framing."
 group = "Graphics"
 default_enabled = true
 
 [[option]]
 feature = "widescreen"
 id = "mode"
-label = "Aspect"
-description = "Fixed opens and stays at 16:9. Adaptive follows the window as you resize it, clamped between 4:3 and 16:9; the initial window is 16:9 either way."
+label = "Widescreen view"
+description = "Fit to screen follows the window, including ultrawide displays. Fixed 16:9 keeps the same view as you resize. Both preserve the base aspect ratio from Display settings and add scenery where available."
 group = "Graphics"
 type = "choice"
 default = "adaptive"
@@ -58,6 +58,23 @@ label = "16:9"
 [[option.choice]]
 value = "adaptive"
 label = "Fit to screen"
+
+[[option]]
+feature = "widescreen"
+id = "edges"
+label = "Background edges"
+description = "When the painted field runs out, keep black borders or stretch the outermost columns of scenery into the gap. Characters keep their proportions."
+group = "Graphics"
+type = "choice"
+default = "borders"
+
+[[option.choice]]
+value = "borders"
+label = "Black borders"
+
+[[option.choice]]
+value = "stretch"
+label = "Stretch edges"
 
 [[plugin]]
 feature = "widescreen"

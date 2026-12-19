@@ -1,7 +1,7 @@
 /* ff7_mods.c — game-owned trusted mod plugins for Final Fantasy VII.
  *
  * Widescreen is MOD-OWNED on PSX: the runtime hardcodes ws_offered = false and
- * clamps the display aspect to 4:3 after every config source, so neither
+ * resets view expansion after every config source, so neither
  * game.toml nor a stale settings.toml can engage it. The only thing that can
  * is a trusted activation callback, which runs after the launcher's final
  * mod-plan commit and before renderer/window initialization — exactly the
@@ -210,20 +210,24 @@ static void ff7_enable_widescreen(void) {
         mode[0] = '\0';
     }
 
+    char edges[24];
+    psx_mod_set_widescreen_edge_stretch(
+        psx_mod_option_value(FF7_MOD_PACKAGE, FF7_MOD_WIDESCREEN_FEATURE,
+                             "edges", edges, (uint32_t)sizeof(edges)) &&
+        strcmp(edges, "stretch") == 0);
+
     /* Select the fixed aspect FIRST in both modes. It is what shapes the
      * initial game window, and adaptive only takes over once that window
      * exists and the player resizes it — so skipping this step would open
-     * adaptive at 4:3 and snap wide on the first resize. Note the ordering
+     * adaptive at the base ratio and snap wide on the first resize. Note the ordering
      * also matters internally: psx_mod_set_fixed_display_aspect() clears the
      * adaptive flag, so it cannot come second. */
     (void)psx_mod_set_fixed_display_aspect(16, 9);
 
     if (!mode[0] || strcmp(mode, "adaptive") == 0) {
-        /* Live ratio is clamped to 4:3 on the narrow side and to this maximum
-         * on the wide side. 16:9 rather than 21:9 is deliberate — see the
-         * manifest description; nothing about FF7's backgrounds has been shown
-         * to hold up past 16:9 yet. */
-        (void)psx_mod_set_adaptive_display_aspect(16, 9);
+        /* 16:9 is the opening size only. The field bounds provide the
+         * available reveal and the renderer limits the surface to fit. */
+        (void)psx_mod_set_adaptive_display_aspect(0, 0);
     }
 }
 
@@ -321,8 +325,7 @@ static void ff7_hook_trace_entry(struct CPUState* cpu, uint32_t address) {
 }
 
 static void active_picture(void) {
-    if (!psx_mod_feature_active(FF7_MOD_PACKAGE, FF7_MOD_WIDESCREEN_FEATURE))
-        (void)psx_mod_set_43_vertical_trim(8);
+    (void)psx_mod_set_vertical_trim(8);
 }
 
 /* FIELD.BIN's fast page path supplies this pair to the common message
