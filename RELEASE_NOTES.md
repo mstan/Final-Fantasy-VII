@@ -2,11 +2,11 @@
 
 **Choose your Windows edition.** The regular ZIP includes the new display controls. The **speedrun** ZIP keeps the original 4:3 picture and continuous input recording. Use the matching speedrun build for playback.
 
-In the regular edition, **Settings ? Display ? Base aspect ratio** controls the shape of the original picture. Choose 4:3 (default), 10:7, 8:7 or Custom. For a custom ratio, enter a width and height such as `3:2`.
+In the regular edition, **Settings > Display > Base aspect ratio** controls the shape of the original picture. Choose 4:3 (default), 10:7, 8:7 or Custom. For a custom ratio, enter a width and height such as `3:2`.
 
-- **Mods ? Graphics ? Widescreen** adds scenery while preserving the selected proportions. Fit to screen now follows ultrawide windows. Fixed 16:9 remains available.
+- **Mods > Graphics > Widescreen** adds scenery while preserving the selected proportions. Fit to screen now follows ultrawide windows. Fixed 16:9 remains available.
 - **Background edges** defaults to black borders when a field runs out of artwork. Stretch edges extends the outermost columns into the gap and can produce visible streaks.
-- **Active Picture** uses the same 224-line crop with Widescreen on or off. Try 10:7 with this option enabled for square pixels in 320 ? 224 scenes.
+- **Active Picture** uses the same 224-line crop with Widescreen on or off. Try 10:7 with this option enabled for square pixels in 320 x 224 scenes.
 
 Extract the ZIP, open **Final_Fantasy_7.exe** and select your original US disc image. Keep your existing memory cards and settings when updating.
 
