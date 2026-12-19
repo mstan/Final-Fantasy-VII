@@ -210,6 +210,12 @@ static void ff7_enable_widescreen(void) {
         mode[0] = '\0';
     }
 
+    char edges[24];
+    psx_mod_set_widescreen_edge_stretch(
+        psx_mod_option_value(FF7_MOD_PACKAGE, FF7_MOD_WIDESCREEN_FEATURE,
+                             "edges", edges, (uint32_t)sizeof(edges)) &&
+        strcmp(edges, "stretch") == 0);
+
     /* Select the fixed aspect FIRST in both modes. It is what shapes the
      * initial game window, and adaptive only takes over once that window
      * exists and the player resizes it — so skipping this step would open

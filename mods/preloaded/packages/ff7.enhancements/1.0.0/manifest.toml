@@ -38,7 +38,7 @@ id = "ff7.active-picture"
 id = "widescreen"
 name = "Widescreen"
 channel = "experimental"
-description = "See more of the battlefield, world map and field scenery. At the edge of a painted background, the view shifts toward the available scenery. Narrow scenes and movies keep black borders."
+description = "See more of the battlefield, world map and field scenery. At the edge of a painted background, the view shifts toward the available scenery. Choose how to fill the sides of narrow fields. Movies keep their original framing."
 group = "Graphics"
 default_enabled = true
 
@@ -58,6 +58,23 @@ label = "16:9"
 [[option.choice]]
 value = "adaptive"
 label = "Fit to screen"
+
+[[option]]
+feature = "widescreen"
+id = "edges"
+label = "Background edges"
+description = "When the painted field runs out, keep black borders or stretch the outermost columns of scenery into the gap. Characters keep their proportions."
+group = "Graphics"
+type = "choice"
+default = "borders"
+
+[[option.choice]]
+value = "borders"
+label = "Black borders"
+
+[[option.choice]]
+value = "stretch"
+label = "Stretch edges"
 
 [[plugin]]
 feature = "widescreen"
