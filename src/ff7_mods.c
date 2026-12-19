@@ -219,11 +219,9 @@ static void ff7_enable_widescreen(void) {
     (void)psx_mod_set_fixed_display_aspect(16, 9);
 
     if (!mode[0] || strcmp(mode, "adaptive") == 0) {
-        /* Live ratio is clamped to the base on the narrow side and to this maximum
-         * on the wide side. 16:9 rather than 21:9 is deliberate — see the
-         * manifest description; nothing about FF7's backgrounds has been shown
-         * to hold up past 16:9 yet. */
-        (void)psx_mod_set_adaptive_display_aspect(16, 9);
+        /* 16:9 is the opening size only. The field bounds provide the
+         * available reveal and the renderer limits the surface to fit. */
+        (void)psx_mod_set_adaptive_display_aspect(0, 0);
     }
 }
 
