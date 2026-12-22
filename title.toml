@@ -9,6 +9,7 @@ hook_sources = [
     "src/ff7_mods.c",
     "src/ff7_cards.c",
     "src/ff7_seamless.c",
+    "src/ff7_swirl.c",
     "src/ff7_seamless_prepare.cpp",
     "src/ff7_auto_disc.c",
     "src/ff7_battle_writer.c",

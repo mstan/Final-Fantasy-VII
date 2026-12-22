@@ -65,6 +65,7 @@ mod_function_entry_funcs = [
     "0x80015248",  # SystemMenuGetKernelText (verified added-limit names/descriptions)
     "0x80015CA0",  # OverlayInflateAndClear
     "0x80017108",  # Unzip
+    "0x800140F4",  # battle swirl start
     "0x8001C434",  # SetupGamepad
     "0x80025040",  # SnapshotPartyLevels
     "0x80025668",  # GetPartySlotArmorMateriaSlots (verified independent accessor)
@@ -80,6 +81,8 @@ mod_function_entry_funcs = [
     "0x80042B50",
     "0x80042B90",
     "0x80044000",  # LoadImage
+    "0x8004433C",  # DrawOTag
+    "0x800443B0",  # PutDrawEnv
 ]
 
 # Guarded party hooks share addresses across overlays. The handlers check
@@ -91,6 +94,7 @@ mod_instruction_sites = [
     "0x80011AB8",
     "0x80011DBC",
     "0x80013D2C",
+    "0x80013F74",
     "0x80015700",
     "0x80015B34",
     "0x80015D0C",
@@ -580,6 +584,7 @@ mod_instruction_sites = [
     "0x800C318C",
     "0x800C3274",
     "0x800C335C",
+    "0x800C4DC8",
     "0x800C576C",
     "0x800C5780",
     "0x800C5CB4",

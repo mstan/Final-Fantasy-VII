@@ -13,6 +13,7 @@
 
 #include "mod_plugins.h"
 #include "cpu_state.h"
+#include "ff7_swirl.h"
 
 /* Generated from symbols.toml by tools/sync_symbols.py. Quote-include by
  * relative path on purpose: runtime.cmake deliberately keeps the repo root
@@ -36,7 +37,7 @@
 static struct {
     uint32_t tiles;
     int left, right;
-    int active, shutter;
+    int active;
 } field_view;
 
 static int field_overlay(void) {
@@ -84,32 +85,16 @@ static void field_measure(uint32_t tiles) {
 static void field_reset(void) {
     field_view.tiles = 0;
     field_view.active = 0;
-    if (field_view.shutter) psx_mod_set_widescreen_shutter(65536);
-    field_view.shutter = 0;
     psx_mod_set_widescreen_view_reveal(0, 0, 0);
+    ff7_swirl_reset();
 }
 
 static void field_leave(void) {
-    /* The swirl starts in FIELD and continues while BATTLE replaces
-     * it. The effect samples only the old 320-column framebuffer. Close
-     * the side shutters across that handoff, before any camera motion. */
-    int field = field_overlay();
-    int battle = psx_mod_game_started() && psx_mod_read_half(0x8009C560u) == 2;
-    int ready = battle && psx_mod_read_word(0x800D2538u) == 0x3C02800Fu &&
-                psx_mod_read_word(0x800D253Cu) == 0x8C4201DCu &&
-                psx_mod_read_word(0x800B3954u) == 0xA0226F64u;
-    int swirl = (field && psx_mod_read_byte(0x8009ABF5u) == 2) ||
-                (battle && (ready ? psx_mod_read_byte(0x80166F64u) == 0 :
-                                     field_view.shutter || field));
-    if (field_view.active && (!field || swirl)) {
-        field_view.active = 0;
-        field_view.tiles = 0;
-        psx_mod_set_widescreen_view_reveal(0, 0, 0);
-    }
-    if (swirl != field_view.shutter) {
-        psx_mod_set_widescreen_shutter(swirl ? 0 : 65536);
-        field_view.shutter = swirl;
-    }
+    /* The battle swirl keeps the last field view until BATTLE draws. */
+    if (!field_view.active || field_overlay()) return;
+    field_view.active = 0;
+    field_view.tiles = 0;
+    if (!ff7_swirl_active()) psx_mod_set_widescreen_view_reveal(0, 0, 0);
 }
 
 static void field_submit(struct CPUState *cpu, uint32_t pc) {
@@ -160,8 +145,10 @@ static void field_parallax(struct CPUState *cpu, uint32_t pc) {
     } else if (width < 352 + 2 * margin) {
         uint32_t packet = cpu->gpr[layer4 ? 4 : 5];
         if ((packet & 0x1FFFFFFFu) <= 0x1FFFECu &&
-            psx_mod_read_word(packet + 16u) == 0x00200020u)
+            psx_mod_read_word(packet + 16u) == 0x00200020u) {
             psx_mod_tag_widescreen_repeat_rect(packet, width);
+            ff7_swirl_note_repeat(packet, width);
+        }
     }
 }
 
@@ -211,10 +198,14 @@ static void ff7_enable_widescreen(void) {
     }
 
     char edges[24];
-    psx_mod_set_widescreen_edge_stretch(
+    const int stretch =
         psx_mod_option_value(FF7_MOD_PACKAGE, FF7_MOD_WIDESCREEN_FEATURE,
                              "edges", edges, (uint32_t)sizeof(edges)) &&
-        strcmp(edges, "stretch") == 0);
+        strcmp(edges, "stretch") == 0;
+    psx_mod_set_widescreen_edge_stretch(stretch);
+    ff7_swirl_configure(stretch);
+    /* The swirl and the battle load draw no counted 3D scene. */
+    psx_mod_set_world_scene_predicate(ff7_swirl_active);
 
     /* Select the fixed aspect FIRST in both modes. It is what shapes the
      * initial game window, and adaptive only takes over once that window

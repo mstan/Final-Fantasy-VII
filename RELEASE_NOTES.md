@@ -24,6 +24,7 @@ Extract the ZIP, open **Final_Fantasy_7.exe** and select your original US disc i
 
 - With Widescreen off, **Mods > Graphics > 4:3 Active Picture** fits the middle 224 lines to the 4:3 frame. Turn it off to see all 240 lines. Widescreen still defaults to Fit to screen.
 - The default audio buffer is now 70 ms, down from 180 ms. Saved settings take priority. If you hear crackling or gaps, raise **Audio buffer (milliseconds)** in Settings.
+- With Widescreen on, the battle swirl and the opening of the battle fill the whole picture, from the field or the world map.
 - Enable **Mods > Quality of Life > Instant Text** to reveal a full dialogue page as the box opens. You still advance each page and answer choices yourself.
 - **Seamless Loading** also shortens the battle swirl: it plays complete, faster, and fades into battle. Turn it off for the original swirl. Instant Text and Seamless Loading both start off.
 
