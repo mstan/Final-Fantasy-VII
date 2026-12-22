@@ -269,15 +269,14 @@ static void reset_session(void) {
     reset_counts();
 }
 
-static int quick_finish;
-
-/* Sample the original battle spiral in 16 draws. Advance the skipped
+/* Part of Seamless Loading, without an option of its own.
+ * Sample the original battle spiral in 16 draws. Advance the skipped
  * transforms without extra GPU submissions. The game still runs the last
  * step, switches draw buffers and releases its own completion flag. */
 static void battle_swirl(CPUState *cpu, uint32_t address) {
     (void)address;
     const uint32_t tick = cpu->gpr[3];
-    if (!quick_finish || tick >= 79 || psx_mod_read_half(0x8009C560u) != 2 ||
+    if (tick >= 79 || psx_mod_read_half(0x8009C560u) != 2 ||
         word(0x8019DA9Cu) != tick || word(0x80013D30u) != 0x2863002Fu ||
         word(0x80013DDCu) != 0x2842004Fu) return;
     uint32_t next = tick + (tick % 10 == 0 ? 4 : 6);
@@ -299,10 +298,6 @@ static void battle_swirl(CPUState *cpu, uint32_t address) {
 }
 
 static void activate_loader(void) {
-    char mode[24];
-    quick_finish = psx_mod_option_value("ff7.qol.seamless-loading", "seamless",
-                                         "swirl", mode, sizeof(mode)) &&
-                   strcmp(mode, "quick") == 0;
     serving = 1;
     ff7_seamless_prepare();
 }

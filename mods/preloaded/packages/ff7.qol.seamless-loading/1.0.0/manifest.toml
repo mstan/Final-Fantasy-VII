@@ -13,26 +13,9 @@ game_id = "SCUS-94163"
 id = "seamless"
 name = "Seamless Loading"
 channel = "experimental"
-description = "Shorten battle and area loads. Movies, music and saves play at normal speed."
+description = "Shorten battle and area loads and the battle swirl. Movies, music and saves play at normal speed."
 group = "Quality of Life"
 default_enabled = false
-
-[[option]]
-feature = "seamless"
-id = "swirl"
-label = "Battle swirl"
-description = "Quick finish shortens the rotation and fades into battle. Current keeps the previous transition."
-group = "Quality of Life"
-type = "choice"
-default = "quick"
-
-[[option.choice]]
-value = "current"
-label = "Current"
-
-[[option.choice]]
-value = "quick"
-label = "Quick finish"
 
 [[plugin]]
 feature = "seamless"
